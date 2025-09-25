@@ -6,7 +6,7 @@ OBJS := $(SRCS:src/%.c=build/%.o)
 BIN := build/firmware.elf
 HEX := build/firmware.hex
 
-all: $(BIN) $(HEX)
+all: $(BIN) 
 
 build/%.o: src/%.c | build
 	$(CC) $(CFLAGS) -c $< -o $@
@@ -14,8 +14,8 @@ build/%.o: src/%.c | build
 $(BIN): $(OBJS)
 	$(CC) $(CFLAGS) $^ -o $@
 	
-$(HEX): $(BIN)
-	objcopy -o ihex $< $@
+#$(HEX): $(BIN)
+#	objcopy -o ihex $< $@
 	
 build: 
 	mkdir -p build
