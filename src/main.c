@@ -3,6 +3,6 @@
 
 int main(void)
 {
-puts(hello_message());
+print_hello();
 return 0;
 }

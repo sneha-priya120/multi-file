@@ -1,6 +1,7 @@
+#include<stdio.h>
 #include "hello.h"
 
-const char *hello_message(void)
+void print_hello(void)
 {
-return "Hello from automotive firmware";
+printf("Hello from automotive firmware\n");
 }

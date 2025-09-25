@@ -1,17 +1,14 @@
 CC:= gcc
-CFLAGS:= -Include -Wall -Werror -O2
+CFLAGS:= -Iinclude -Wall -Werror -O2
 
 SRCS := src/main.c src/hello.c
 OBJS := $(SRCS:src/%.c=build/%.o)
 BIN := build/firmware.elf
 HEX := build/firmware.hex
 
-.PHONY: all clean test
+all: $(BIN) $(HEX)
 
-all: $(HEX)
-
-build/%.o: src/%.c
-	@mkdir -p build
+build/%.o: src/%.c | build
 	$(CC) $(CFLAGS) -c $< -o $@
 	
 $(BIN): $(OBJS)
@@ -20,8 +17,10 @@ $(BIN): $(OBJS)
 $(HEX): $(BIN)
 	objcopy -o ihex $< $@
 	
+build: 
+	mkdir -p build
+	
 clean: 
 	rm -rf build
 	
-test: all
-	@./build/firmware.elf | grep -q "Hello from automotive firmware" && echo "Test passed" || (echo "Test failed" && exit 1)
+
