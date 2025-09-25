@@ -1,5 +1,5 @@
 CC:= gcc
-CFLAGS:= -Include -Wall -Werror -02
+CFLAGS:= -Include -Wall -Werror -O2
 
 SRCS := src/main.c src/hello.c
 OBJS := $(SRCS:src/%.c=build/%.o)
